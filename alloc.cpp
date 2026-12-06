@@ -32,7 +32,7 @@ void DestroyAlloc(Alloc& al) {
 }
 
 void* Allocate(Alloc& al, size_t bytes) {
-    if (bytes > BLOCK_SIZE - sizeof(Node*) || al.top == nullptr) {
+    if (bytes > BLOCK_SIZE || al.top == nullptr) {
         return nullptr;
     }
 
