@@ -46,13 +46,13 @@ void* Allocate(Alloc& al, size_t bytes) {
 }
 
 void Deallocate(Alloc& al, void* p) {
-    Node* top_node = al.top;
+    if (p == nullptr)
+        return;
 
-    while (top_node->next != 0) {
-        top_node = top_node->next;
-    }
-    Node* allocated_node = new Node;
-    top_node->next = allocated_node;
+    Node* node = (Node*)(p);
+
+    node->next = al.top;
+    al.top = node;
 }
 
 Student* ConstructStudent(Alloc& al, int age, char* name) {
